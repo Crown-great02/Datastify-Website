@@ -1,6 +1,3 @@
-// <!-- ================================
-//        JAVASCRIPT
-//        ================================ -->
 // Mobile Navigation
 const hamburger = document.getElementById("hamburger");
 const drawer = document.getElementById("mobileDrawer");
@@ -94,25 +91,51 @@ function showToast(message) {
   setTimeout(() => toast.classList.remove("show"), 3500);
 }
 
-// // Form Handlers
-// function handleContactSubmit(e) {
-//   e.preventDefault();
-//   const form = document.getElementById("contactForm");
-//   showToast(
-//     "Thank you! Your message has been sent. We will contact you shortly.",
-//   );
-//   form.reset();
-// }
+// Form Handlers (submit to Formspree without leaving the page)
+async function submitToFormspree(form, successMessage, onSuccess) {
+  const button = form.querySelector('button[type="submit"]');
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "Sending...";
 
-// function handleEnrollSubmit(e) {
-//   e.preventDefault();
-//   const form = document.getElementById("enrollForm");
-//   showToast(
-//     "Enrollment submitted successfully! Check your email for next steps.",
-//   );
-//   form.reset();
-//   closeModal();
-// }
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" },
+    });
+
+    if (response.ok) {
+      showToast(successMessage);
+      form.reset();
+      if (onSuccess) onSuccess();
+    } else {
+      showToast("Something went wrong. Please try again.");
+    }
+  } catch (error) {
+    showToast("Network error. Please check your connection and try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+}
+
+document.getElementById("contactForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitToFormspree(
+    e.target,
+    "Thank you! Your message has been sent. We will contact you shortly.",
+  );
+});
+
+document.getElementById("enrollForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  submitToFormspree(
+    e.target,
+    "Enrollment submitted successfully! Check your email for next steps.",
+    closeModal,
+  );
+});
 
 // Animate chart bars on load
 function animateBars() {
