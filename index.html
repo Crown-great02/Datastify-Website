@@ -47,7 +47,7 @@
         <button class="btn btn-primary" onclick="openModal()">Enroll Now</button>
       </div>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
         <span></span>
         <span></span>
         <span></span>
@@ -194,10 +194,10 @@
       <p class="section-subtitle">Discover programs tailored for schools, individuals, and corporate teams.</p>
 
       <div class="tabs-nav">
-        <button class="tab-btn active" data-filter="all">All Programs</button>
-        <button class="tab-btn" data-filter="school">School Services</button>
-        <button class="tab-btn" data-filter="individual">Individual (ITS)</button>
-        <button class="tab-btn" data-filter="corporate">Corporate (GTS)</button>
+        <button class="tab-btn active" data-filter="all" aria-pressed="true">All Programs</button>
+        <button class="tab-btn" data-filter="school" aria-pressed="false">School Services</button>
+        <button class="tab-btn" data-filter="individual" aria-pressed="false">Individual (ITS)</button>
+        <button class="tab-btn" data-filter="corporate" aria-pressed="false">Corporate (GTS)</button>
       </div>
 
       <div class="courses-grid" id="coursesGrid">
@@ -510,9 +510,9 @@
        ENROLLMENT MODAL
        ================================ -->
   <div class="modal-overlay" id="enrollModal" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-dialog" onclick="event.stopPropagation()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
-      <h3 class="modal-title">Enroll Now</h3>
+      <h3 class="modal-title" id="modalTitle">Enroll Now</h3>
       <p class="modal-subtitle">Fill in your details and we'll reach out with the next steps.</p>
       <form id="enrollForm" action="https://formspree.io/f/mjybjvja" method="POST">
         <input type="hidden" name="_subject" value="Datastify: New enrollment">

@@ -7,17 +7,16 @@ hamburger.addEventListener("click", () => {
   hamburger.classList.toggle("active");
   drawer.classList.toggle("open");
   drawerOverlay.classList.toggle("active");
-  document.body.style.overflow = drawer.classList.contains("open")
-    ? "hidden"
-    : "";
+  const isOpen = drawer.classList.contains("open");
+  hamburger.setAttribute("aria-expanded", isOpen);
+  document.body.style.overflow = isOpen ? "hidden" : "";
 });
-
-drawerOverlay.addEventListener("click", closeDrawer);
 
 function closeDrawer() {
   hamburger.classList.remove("active");
   drawer.classList.remove("open");
   drawerOverlay.classList.remove("active");
+  hamburger.setAttribute("aria-expanded", "false");
   document.body.style.overflow = "";
 }
 
@@ -37,8 +36,12 @@ const courseCards = document.querySelectorAll(".course-card");
 
 tabBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    tabBtns.forEach((b) => b.classList.remove("active"));
+    tabBtns.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-pressed", "true");
 
     const filter = btn.dataset.filter;
     courseCards.forEach((card) => {
@@ -60,15 +63,19 @@ tabBtns.forEach((btn) => {
 
 // Modal Logic
 const modal = document.getElementById("enrollModal");
+let lastFocusedElement = null;
 
 function openModal() {
+  lastFocusedElement = document.activeElement;
   modal.classList.add("active");
   document.body.style.overflow = "hidden";
+  document.getElementById("enrollName").focus();
 }
 
 function closeModal() {
   modal.classList.remove("active");
   document.body.style.overflow = "";
+  if (lastFocusedElement) lastFocusedElement.focus();
 }
 
 function closeModalOnBackdrop(e) {
