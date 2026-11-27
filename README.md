@@ -2,7 +2,7 @@
 
 Official website for **Datastify** — Information for Growth. Data and AI literacy for Nigerian youth.
 
-**Live site:** https://crown-great02.github.io/Datastify-Website/
+**Live site:** https://datastify-website.vercel.app
 
 ## Mission
 Equipping primary, secondary, and out-of-school children across Nigeria with 21st-century data, AI, and software skills through:
